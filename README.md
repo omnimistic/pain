@@ -103,6 +103,17 @@ pain build
 pain run
 ```
 
+### Building an existing checkout
+
+PAIN-generated projects ignore `.pain_deps.cmake`, so this file may be missing after cloning. If the project has dependencies in `vcpkg.json` and its CMake hooks are missing, run `pain sync` from the project root before building:
+
+```bash
+pain sync
+pain build
+```
+
+`pain sync` uses the installed vcpkg to restore the hooks it can discover. If vcpkg is missing, run `pain doctor` first.
+
 ## Features
 
 - Transform C++ package management into a single-command experience.
